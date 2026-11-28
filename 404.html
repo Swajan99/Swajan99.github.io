@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Swajan Sitho Paul</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/swajan.jpg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:opsz,wght@7..72,400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}</script>
+<style>
+  :root { --bg: #060819; --ink: #eef1ff; --mute: #aab3e2; --line: rgba(150,165,255,.22); --gold: #ffc145; --cyan: #58d9f2; --glow: #172266; color-scheme: dark; }
+  :root[data-theme="light"] { --bg: #f7f8ff; --ink: #0b1038; --mute: #465083; --line: rgba(20,30,110,.18); --gold: #8a5600; --cyan: #06688a; --glow: #c8d5ff; color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; place-items: center; padding: 32px 16px; color: var(--ink); font-family: "Amasis MT Pro", "Literata", Georgia, serif;
+    background: radial-gradient(60% 60% at 70% 30%, var(--glow), transparent 70%), var(--bg); }
+  main { max-width: 560px; text-align: center; }
+  .beam { position: relative; height: 70px; margin: 0 auto 26px; max-width: 360px; }
+  .beam svg { width: 100%; height: 100%; overflow: visible; }
+  .code { font: 820 clamp(4.5rem, 18vw, 7.5rem)/1 "Archivo", sans-serif; font-stretch: 122%; letter-spacing: -.03em; margin: 0;
+    background: linear-gradient(90deg, #a78bfa, #60a5fa, #34d399, #fbbf24, #fb7185); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font: 700 clamp(1.4rem, 4vw, 1.9rem)/1.25 "Archivo", sans-serif; margin: 10px 0 12px; }
+  p { color: var(--mute); font-size: 1.08rem; line-height: 1.55; margin: 0 0 28px; }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  a { font: 650 1rem "Archivo", sans-serif; text-decoration: none; padding: 12px 22px; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); }
+  a.solid { background: var(--gold); border-color: var(--gold); color: #0b1038; }
+  :root[data-theme="light"] a.solid { background: #0b1038; border-color: #0b1038; color: #fff; }
+  a:hover { border-color: var(--gold); }
+  small { display: block; margin-top: 34px; font: 400 .82rem "JetBrains Mono", monospace; color: var(--mute); }
+  @media (prefers-reduced-motion: no-preference) { .ray { stroke-dasharray: 6 10; animation: run 1.4s linear infinite; } }
+  @keyframes run { to { stroke-dashoffset: -32; } }
+</style>
+</head>
+<body>
+<main>
+  <!-- a light ray that enters a prism and never comes out: the page it was looking for is missing -->
+  <div class="beam" aria-hidden="true">
+    <svg viewBox="0 0 360 70">
+      <line class="ray" x1="0" y1="45" x2="150" y2="45" style="stroke: var(--cyan)" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="150,62 180,10 210,62" fill="none" style="stroke: var(--ink)" stroke-opacity=".7" stroke-width="2"/>
+      <g stroke-width="2.4" stroke-linecap="round" opacity=".85">
+        <line x1="205" y1="40" x2="250" y2="26" stroke="#a78bfa" stroke-dasharray="3 7"/>
+        <line x1="205" y1="42" x2="262" y2="38" stroke="#34d399" stroke-dasharray="3 7"/>
+        <line x1="205" y1="44" x2="250" y2="54" stroke="#fb7185" stroke-dasharray="3 7"/>
+      </g>
+    </svg>
+  </div>
+  <p class="code">404</p>
+  <h1>This page has been scattered</h1>
+  <p>The link you followed doesn't lead anywhere on this site. It may have been mistyped, or the page has moved.</p>
+  <div class="go">
+    <a class="solid" href="/">Go to the home page</a>
+    <a href="/#papers">See publications</a>
+  </div>
+  <small>swajan99.github.io</small>
+</main>
+</body>
+</html>

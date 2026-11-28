@@ -241,6 +241,9 @@ legend { margin-bottom: 8px; }
 .rows li { align-content: start; display: grid; grid-template-columns: 1fr auto; gap: 0 18px; padding: 11px 0; border-top: 1px solid var(--line); line-height: 1.45; }
 .rows b { font: 700 1.04rem/1.4 var(--body); }
 .rows span { grid-column: 1 / -1; color: var(--mute); font-size: 1rem; }
+.rows .thesis { display: block; margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--gold); }
+.rows .thesis b { font: 600 .95rem/1.5 var(--body); color: var(--ink); }
+.rows .thesis i { color: var(--ink); }
 .skills { margin-top: 40px; padding-top: 22px; border-top: 2px solid var(--gold); }
 .skills h3 { font-size: 1.5rem; margin-bottom: 14px; color: var(--gold); }
 .skill-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); }

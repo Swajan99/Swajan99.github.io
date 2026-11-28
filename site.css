@@ -192,7 +192,8 @@ legend { margin-bottom: 8px; }
 .stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding: 26px clamp(18px, 2.4vw, 30px) 24px; min-width: 0; }
 .stats > div + div { border-left: 1px solid var(--line); }
 .stats dd { font: 780 clamp(2rem, 3.6vw, 2.9rem)/1 var(--display); font-stretch: 112%; letter-spacing: -.02em; color: var(--gold); font-variant-numeric: tabular-nums; }
-.stats dt { font: 600 .76rem/1.35 var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--mute); }.papers { display: grid; gap: 22px; perspective: 1600px; }
+.stats dt { font: 600 .76rem/1.35 var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--mute); }
+.papers { display: grid; gap: 22px; perspective: 1600px; }
 .paper { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform .25s ease-out, border-color .25s; }
 .paper:hover { border-color: var(--gold); }
 .paper[hidden] { display: none; }

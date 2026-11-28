@@ -74,6 +74,7 @@
     });
   });
 
+
   if (!calm && matchMedia('(hover: hover)').matches) {
     $$('.paper').forEach(function (p) {
       p.addEventListener('pointermove', function (e) {

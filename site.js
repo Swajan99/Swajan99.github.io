@@ -61,6 +61,18 @@
       if (navigator.clipboard) navigator.clipboard.writeText(addr).then(ok, no); else no();
     });
   });
+  /* Last-updated date: GitHub Pages sends the time of the latest upload with the page,
+     so the footer follows each upload by itself. The month written in index.html is the fallback. */
+  (function () {
+    var out = $('#updated'); if (!out || !window.fetch) return;
+    fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      var d = new Date(r.headers.get('Last-Modified') || '');
+      if (isNaN(d)) return;
+      out.dateTime = d.toISOString().slice(0, 10);
+      out.textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }).catch(function () {});
+  })();
+
   $$('[data-bib]').forEach(function (b) {
     b.addEventListener('click', function () {
       var text = bib[b.dataset.bib];

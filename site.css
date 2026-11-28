@@ -241,6 +241,8 @@ legend { margin-bottom: 8px; }
 .mail { font: 700 clamp(1.2rem, 3vw, 2rem)/1.3 var(--display); overflow-wrap: anywhere; margin: 18px 0 26px; }
 footer { position: relative; background: color-mix(in srgb, var(--c-contact) 82%, #000 18%); border-top: 1px solid var(--line); padding: 24px 0; font: 500 .92rem var(--display); color: var(--mute); }
 :root[data-theme="light"] footer { background: var(--c-contact); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+footer .updated { font: 400 .8rem/1.6 var(--data); }
 #toast { max-width: calc(100vw - 32px); width: max-content; text-align: center; position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 80px); background: #ffc145; color: #0b1038; font: 650 .95rem var(--display); padding: 11px 20px; border-radius: 10px; transition: transform .25s; z-index: 70; visibility: hidden; }
 #toast.on { transform: translate(-50%, 0); visibility: visible; }
 

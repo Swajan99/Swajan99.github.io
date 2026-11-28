@@ -1,5 +1,5 @@
 /* Palette: a mode-field plot. Navy is zero field, cyan is guided light,
-   gold is the plasmonic film, red is the hot spot. Hero stays navy in both themes. */
+   gold is the plasmonic film, red is the hot spot. The hero has its own light version at the end of this file. */
 :root {
   --bg: #060819;
   --surface: #0f1436;
@@ -322,3 +322,21 @@ footer .updated { font: 400 .8rem/1.6 var(--data); }
 :root[data-theme="light"] #about { --from: var(--c-about); }
 @media (min-width: 861px) and (max-width: 1200px) { .bar nav .more { display: none; } }
 @media (min-width: 861px) and (max-width: 960px) { .bar nav a { padding: 8px 5px; font-size: .86rem; } .bar-in { gap: 12px; } }
+
+/* ---------- light theme for the top of the page (header, hero, sensor bench) ---------- */
+:root[data-theme="light"] .bar { background: color-mix(in srgb, #ffffff 90%, transparent); color: #0b1038; border-bottom-color: rgba(20, 30, 110, .14); }
+:root[data-theme="light"] .bar nav a { color: #465083; }
+:root[data-theme="light"] .bar nav a:hover, :root[data-theme="light"] .bar nav a.on, :root[data-theme="light"] .bar a:hover { color: #8a5600; }
+:root[data-theme="light"] .icon-btn { border-color: rgba(20, 30, 110, .22); }
+:root[data-theme="light"] .icon-btn:hover { border-color: #8a5600; color: #8a5600; }
+:root[data-theme="light"] .hero { --line: rgba(20, 30, 110, .18); --ink: #0b1038; --mute: #465083; --gold: #8a5600; --cyan: #06688a; --hot: #b8321f; color: #0b1038; color-scheme: light; }
+:root[data-theme="light"] .hero::before { background: radial-gradient(58% 64% at 72% 34%, #c8d5ff 0%, rgba(200, 213, 255, 0) 72%), radial-gradient(40% 40% at 10% 10%, rgba(255, 214, 140, .35), transparent 70%), linear-gradient(#f7f8ff, #ece2ff); }
+:root[data-theme="light"] .hero .btn.solid { background: #0b1038; border-color: #0b1038; color: #fff; }
+:root[data-theme="light"] .hero .btn.solid:hover { background: #24318f; border-color: #24318f; color: #fff; }
+:root[data-theme="light"] .tag { color: #0b1038; text-shadow: 0 0 10px #fff, 0 0 4px #fff, 0 0 2px #fff; }
+:root[data-theme="light"] .tag[data-anchor="hole"] { border-color: #4a5bd6; }
+:root[data-theme="light"] .bench { background: rgba(255, 255, 255, .92); box-shadow: 0 10px 40px rgba(40, 50, 140, .1); }
+:root[data-theme="light"] .seg button[aria-pressed="true"] { background: #ffc145; border-color: #e0a020; color: #0b1038; }
+:root[data-theme="light"] .sweep input { accent-color: #b26b00; }
+:root[data-theme="light"] .dot.cool { background: #06688a; } :root[data-theme="light"] .dot.hot { background: #c8321f; }
+@media (max-width: 860px) { :root[data-theme="light"] .bar nav { background: #ffffff; border-bottom-color: rgba(20, 30, 110, .14); } }

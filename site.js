@@ -13,6 +13,7 @@
     var t = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch (e) {}
+    dispatchEvent(new Event('themechange'));
   });
 
   var nav = $('#nav'), menu = $('#menu');
@@ -253,18 +254,22 @@
     var pw = w - M.l - M.r, ph = h - M.t - M.b, c = CELLS[S.cell];
     function X(l) { return M.l + (l - LMIN) / (LMAX - LMIN) * pw; }
     function Y(v) { return M.t + ph - v / 92 * ph; }
+    // colours for the chart, dark or light theme
+    var lt = root.dataset.theme === 'light';
+    var K = lt ? { grid: 'rgba(20,30,110,.12)', text: '#465083', axis: 'rgba(20,30,110,.4)', ink: '#0b1038', dash: 'rgba(11,16,56,.35)', chip: '#ffffff', cur: '#b26b00', ring: '#ffffff', cols: ['#06688a', '#c8321f'], fills: ['rgba(6,104,138,.14)', 'rgba(200,50,31,.14)'] }
+           : { grid: 'rgba(150,165,255,.16)', text: '#aab3e2', axis: 'rgba(150,165,255,.45)', ink: '#eef1ff', dash: 'rgba(238,241,255,.4)', chip: '#090e36', cur: '#ffc145', ring: '#090e36', cols: ['#58d9f2', '#ff7a63'], fills: ['rgba(88,217,242,.16)', 'rgba(255,122,99,.2)'] };
     sx.font = '500 12.5px Archivo, sans-serif'; sx.lineWidth = 1;
-    sx.strokeStyle = 'rgba(150,165,255,.16)'; sx.fillStyle = '#aab3e2'; sx.textAlign = 'center'; sx.textBaseline = 'top';
+    sx.strokeStyle = K.grid; sx.fillStyle = K.text; sx.textAlign = 'center'; sx.textBaseline = 'top';
     var step = pw < 420 ? .2 : .1;
     for (var t = LMIN; t <= LMAX + .001; t += step) {
       sx.beginPath(); sx.moveTo(X(t), M.t); sx.lineTo(X(t), M.t + ph); sx.stroke();
       sx.fillText(t.toFixed(1), X(t), M.t + ph + 7);
     }
     sx.fillText('Wavelength (µm)', M.l + pw / 2, M.t + ph + 25);
-    sx.strokeStyle = 'rgba(150,165,255,.45)'; sx.beginPath(); sx.moveTo(M.l, M.t + ph); sx.lineTo(M.l + pw, M.t + ph); sx.stroke();
+    sx.strokeStyle = K.axis; sx.beginPath(); sx.moveTo(M.l, M.t + ph); sx.lineTo(M.l + pw, M.t + ph); sx.stroke();
     sx.save(); sx.translate(14, M.t + ph / 2); sx.rotate(-Math.PI / 2); sx.textBaseline = 'middle'; sx.fillText('Confinement loss', 0, 0); sx.restore();
 
-    var cols = ['#58d9f2', '#ff7a63'], fills = ['rgba(88,217,242,.16)', 'rgba(255,122,99,.2)'];
+    var cols = K.cols, fills = K.fills;
     [0, 1].forEach(function (k) {
       sx.beginPath();
       for (var i = 0; i <= 260; i++) {
@@ -276,21 +281,21 @@
     });
     // peak shift bracket
     var a = X(c.l[0]), b = X(c.l[1]), by = 16;
-    sx.strokeStyle = '#eef1ff'; sx.lineWidth = 1.4; sx.beginPath();
+    sx.strokeStyle = K.ink; sx.lineWidth = 1.4; sx.beginPath();
     sx.moveTo(a, by + 8); sx.lineTo(a, by); sx.lineTo(b, by); sx.lineTo(b, by + 8); sx.stroke();
-    sx.setLineDash([2, 4]); sx.strokeStyle = 'rgba(238,241,255,.4)';
+    sx.setLineDash([2, 4]); sx.strokeStyle = K.dash;
     [0, 1].forEach(function (k) { sx.beginPath(); sx.moveTo(X(c.l[k]), by + 10); sx.lineTo(X(c.l[k]), Y(c.h[k]) - 3); sx.stroke(); });
     sx.setLineDash([]);
     var lab = 'Δλ = ' + Math.round((c.l[1] - c.l[0]) * 1000) + ' nm';
     sx.font = '650 13px Archivo, sans-serif'; sx.textBaseline = 'middle';
     var tw = sx.measureText(lab).width + 14;
-    sx.fillStyle = '#090e36'; sx.fillRect((a + b) / 2 - tw / 2, by - 9, tw, 18);
-    sx.fillStyle = '#eef1ff'; sx.fillText(lab, (a + b) / 2, by);
+    sx.fillStyle = K.chip; sx.fillRect((a + b) / 2 - tw / 2, by - 9, tw, 18);
+    sx.fillStyle = K.ink; sx.fillText(lab, (a + b) / 2, by);
     // wavelength cursor
     var x = X(S.lam), yv = Y(3 + (c.h[S.sample] - 3) * coupling());
-    sx.strokeStyle = '#ffc145'; sx.lineWidth = 1.6; sx.beginPath(); sx.moveTo(x, M.t); sx.lineTo(x, M.t + ph); sx.stroke();
-    sx.fillStyle = '#ffc145'; sx.beginPath(); sx.arc(x, yv, 6, 0, 7); sx.fill();
-    sx.lineWidth = 2; sx.strokeStyle = '#090e36'; sx.stroke();
+    sx.strokeStyle = K.cur; sx.lineWidth = 1.6; sx.beginPath(); sx.moveTo(x, M.t); sx.lineTo(x, M.t + ph); sx.stroke();
+    sx.fillStyle = K.cur; sx.beginPath(); sx.arc(x, yv, 6, 0, 7); sx.fill();
+    sx.lineWidth = 2; sx.strokeStyle = K.ring; sx.stroke();
   }
   function pick(e) {
     var r = sp.getBoundingClientRect();
@@ -299,7 +304,7 @@
   }
   sp.addEventListener('pointerdown', function (e) { sp.setPointerCapture(e.pointerId); pick(e); });
   sp.addEventListener('pointermove', function (e) { if (sp.hasPointerCapture(e.pointerId)) pick(e); });
-  addEventListener('resize', drawSpectrum);
+  addEventListener('resize', drawSpectrum); addEventListener('themechange', drawSpectrum);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawSpectrum);
 
   /* ================= 3. optics background ================= */
@@ -457,7 +462,7 @@
     function scene(el, reach, fn) {
       var r = el.getBoundingClientRect();
       if (r.bottom < -reach || r.top > OH + reach) return;
-      dark = el === heroEl || !light; ox.globalCompositeOperation = dark ? 'lighter' : 'source-over'; fn(r);
+      dark = !light; ox.globalCompositeOperation = dark ? 'lighter' : 'source-over'; fn(r);
     }
     scene(heroEl, 0, function (r) {
       var s = stageEl.getBoundingClientRect();

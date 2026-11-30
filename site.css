@@ -158,6 +158,7 @@ legend { margin-bottom: 8px; }
 .sweep .paused .p-play { display: block; } .sweep .paused .p-pause { display: none; }
 .reads { display: grid; align-content: start; gap: 22px; }
 .reads dd { font: 600 1rem/1.35 var(--data); font-variant-numeric: tabular-nums; }
+.reads dd.sub { font: 400 .78rem/1.4 var(--data); color: var(--mute); margin-top: 2px; }
 .source { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--mute); }
 
 /* ---------- sections ---------- */

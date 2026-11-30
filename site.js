@@ -221,16 +221,31 @@
       pts = pts.filter(function (p) { return p[0] >= span[0] - 1e-6 && p[0] <= span[1] + 1e-6; });
       pts.sort(function (a, b) { return a[0] - b[0]; });
       var lo = Infinity; pts.forEach(function (p) { lo = Math.min(lo, p[1]); });
-      return { pts: pts, lo: lo };
+      return { pts: pts, lo: lo, m: slopes(pts) };
     });
   });
-  // loss at any wavelength, interpolated between simulated points; null outside the simulated range
+  // Smooth curve through the simulated points: monotone cubic (Fritsch-Carlson) slopes.
+  // It passes exactly through every point and never rises above or dips below its neighbours,
+  // so each peak keeps its simulated value and wavelength.
+  function slopes(p) {
+    var n = p.length, d = [], m = [], i;
+    for (i = 0; i < n - 1; i++) d.push((p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+    for (i = 0; i < n - 1; i++) {
+      if (d[i] === 0) { m[i] = m[i + 1] = 0; continue; }
+      var a = m[i] / d[i], b = m[i + 1] / d[i], q = a * a + b * b;
+      if (q > 9) { var t = 3 / Math.sqrt(q); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+    }
+    return m;
+  }
+  // loss at any wavelength on that smooth curve; null outside the plotted range
   function clAt(k, l, cell) {
-    var p = (cell || CELLS[S.cell]).cl[k].pts;
+    var C = (cell || CELLS[S.cell]).cl[k], p = C.pts, m = C.m;
     if (l < p[0][0] || l > p[p.length - 1][0]) return null;
     for (var i = 1; i < p.length; i++) if (l <= p[i][0]) {
-      var a = p[i - 1], b = p[i], f = (l - a[0]) / (b[0] - a[0] || 1);
-      return a[1] + (b[1] - a[1]) * f;
+      var a = p[i - 1], b = p[i], h = b[0] - a[0], t = (l - a[0]) / (h || 1), t2 = t * t, t3 = t2 * t;
+      return (2 * t3 - 3 * t2 + 1) * a[1] + (t3 - 2 * t2 + t) * h * m[i - 1] + (-2 * t3 + 3 * t2) * b[1] + (t3 - t2) * h * m[i];
     }
     return p[p.length - 1][1];
   }
@@ -327,9 +342,12 @@
     var cols = K.cols, fills = K.fills;
     [0, 1].forEach(function (k) {
       // the simulated curve itself, point by point
-      var pts = c.cl[k].pts;
-      sx.beginPath();
-      pts.forEach(function (p, i) { if (i) sx.lineTo(X(p[0]), Y(p[1])); else sx.moveTo(X(p[0]), Y(p[1])); });
+      var pts = c.cl[k].pts, m = c.cl[k].m;
+      sx.beginPath(); sx.moveTo(X(pts[0][0]), Y(pts[0][1]));
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1], b = pts[i], h3 = (b[0] - a[0]) / 3;
+        sx.bezierCurveTo(X(a[0] + h3), Y(a[1] + m[i - 1] * h3), X(b[0] - h3), Y(b[1] - m[i] * h3), X(b[0]), Y(b[1]));
+      }
       sx.strokeStyle = cols[k]; sx.lineWidth = k === S.sample ? 3 : 1.6; sx.lineJoin = 'round'; sx.stroke();
       if (k === S.sample) { sx.lineTo(X(pts[pts.length - 1][0]), Y(0)); sx.lineTo(X(pts[0][0]), Y(0)); sx.closePath(); sx.fillStyle = fills[k]; sx.fill(); }
     });

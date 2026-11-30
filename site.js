@@ -271,7 +271,9 @@
   lamIn.addEventListener('input', function () { setPlay(false); S.lam = inSpan(+lamIn.value); tick2d(); });
 
   function sync() {
-    var c = CELLS[S.cell], sp = span();
+    var c = CELLS[S.cell], sp = span(), both = SPAN[c.id];
+    // the wavelength axis fits this cell line's two curves, with a small margin
+    LMIN = Math.min(both[0][0], both[1][0]) - .03; LMAX = Math.max(both[0][1], both[1][1]) + .03;
     lamIn.min = sp[0]; lamIn.max = sp[1]; S.lam = inSpan(S.lam);
     $$('button', cellBox).forEach(function (b, i) { b.setAttribute('aria-pressed', i === S.cell); });
     $$('#sample button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.s === S.sample); });

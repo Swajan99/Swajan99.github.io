@@ -240,6 +240,8 @@ legend { margin-bottom: 8px; }
 
 .split { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
 .split-head p { color: var(--mute); }
+/* Keep "Lecturer, Department of EECE, MIST" on one line; it shrinks a little on narrow screens instead of wrapping */
+.split-head .role { white-space: nowrap; font-size: clamp(.82rem, 3.9vw, 1rem); }
 .courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 .courses li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); line-height: 1.4; }
 .courses b { font: 600 .86rem/1.7 var(--data); color: var(--gold); white-space: nowrap; }
